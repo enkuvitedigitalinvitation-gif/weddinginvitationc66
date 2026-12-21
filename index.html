@@ -370,6 +370,31 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .day .map+.acts{margin-top:1rem}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
+
+/* Ivory / navy stationery opening only; the invitation below is unchanged. */
+#gate.ivory-opening{background:radial-gradient(ellipse at 50% 32%,#fffefa 0%,#f6f1e8 62%,#e7dfd1 100%);transition:opacity .55s ease 3s;overflow:hidden;perspective:1400px}
+#gate.ivory-opening .intro{display:none}
+#gate.ivory-opening .env{height:min(72svh,130vw);width:auto;aspect-ratio:300/460;position:relative;cursor:pointer;transform:none;isolation:isolate;transition:transform 1.1s ease 1.9s;box-shadow:0 24px 48px #66564035,0 5px 12px #66564020}
+.iv-card,.iv-paper,.iv-bow{position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,.7,.22,1),opacity .7s ease;transform-origin:center;pointer-events:none}
+.iv-card{z-index:1;background:#fffdf9;overflow:hidden;box-shadow:0 8px 22px #574d4133}
+.iv-card svg,.iv-paper svg,.iv-bow svg{width:100%;height:100%;display:block}
+.iv-card-label{position:absolute;left:17%;right:17%;top:29%;bottom:29%;background:#fffdf9;border:1px solid #c6b38a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:#173b63;padding:6px}
+.iv-card-label small{font:500 clamp(7px,1.7vw,11px)/1.4 sans-serif;letter-spacing:.16em}
+.iv-names{font:500 clamp(21px,5vw,42px)/1.08 var(--serif);overflow-wrap:anywhere}
+.iv-card-label span{color:#b79b63}
+.iv-paper{z-index:2;box-shadow:0 4px 12px #66564022}
+.iv-bow{z-index:3;filter:drop-shadow(0 3px 3px #77654e40)}
+#gate.ivory-opening .seal{z-index:5;left:50%;top:50%;width:48%;height:16%;aspect-ratio:auto;border-radius:0;translate:-50% -50%;background:transparent;box-shadow:none;animation:none;color:transparent;outline-offset:5px}
+#gate.ivory-opening .seal::after{display:none}
+#gate.ivory-opening .seal span{position:absolute;top:155%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#52657b;font:500 10px/1.3 sans-serif;letter-spacing:.15em;text-transform:uppercase;background:#fffaf0d9;padding:5px 9px;border-radius:20px}
+#gate.ivory-opening .tap{display:none}
+#gate.ivory-opening.iv-opening .iv-bow,#gate.ivory-opening.iv-opening .seal{transform:translateY(-15%) scale(1.06);opacity:0;transition:transform .55s ease,opacity .45s ease;pointer-events:none}
+#gate.ivory-opening.iv-opening .iv-paper{transform:translateY(105%) rotateX(-25deg);opacity:0;transition-delay:.35s}
+#gate.ivory-opening.iv-opening .iv-card{transform:translateY(-3%) scale(1.03);transition-delay:.8s}
+#gate.ivory-opening.iv-opening .env{transform:scale(1.06)}
+#gate.ivory-opening.iv-fade{opacity:0;pointer-events:none;transition:opacity .55s ease}
+@media(prefers-reduced-motion:reduce){#gate.ivory-opening .env{transition:none}#gate.ivory-opening{transition:none}}
+
 </style>
 </head>
 <body class="locked">
@@ -813,29 +838,32 @@ function music(cfg){
 /* ---- envelope: build flaps + opening sequence ---- */
 function envelope(mus){
   const env=$('#env'),gate=$('#gate'),seal=$('#seal');
-  const defs=[['b','polygon(0 100%,50% 47%,100% 100%)','M0 460L150 217L300 460'],['l','polygon(0 0,52% 50%,0 100%)','M0 0L156 230L0 460'],['r','polygon(100% 0,48% 50%,100% 100%)','M300 0L144 230L300 460'],['t','polygon(0 0,100% 0,50% 54%)','M0 0L150 248L300 0']];
-  defs.forEach(([c,clip,d])=>{
-    const fl=h('div',{className:'fl '+c}),fc=h('div',{className:'fc'});fc.style.clipPath=clip;
-    fc.innerHTML=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><use href="#deco"/><path d="${d}" fill="none" stroke="#2a0412" stroke-opacity=".75" stroke-width="2.5"/><path d="${d}" transform="translate(1 1.8)" fill="none" stroke="#ff9db5" stroke-opacity=".3"/></svg>`;
-    fl.append(fc);
-    if(c==='t'){const bk=h('div',{className:'fc bk'});bk.style.clipPath=clip;fl.append(bk)}
-    env.insertBefore(fl,seal);
-  });
-  let done=0;
+  gate.classList.add('ivory-opening');
+  // Original artwork: an ivory folded envelope, satin bow and floral stationery.
+  const flower=`<g id="iv-flower"><g fill="#355779" stroke="#17375a" stroke-width=".65">${Array.from({length:8},(_,i)=>`<ellipse cx="0" cy="-12" rx="6.5" ry="12" transform="rotate(${i*45})"/>`).join('')}</g><circle r="6" fill="#d3b47a"/><circle r="2.5" fill="#193b61"/></g>`;
+  const leaf=`<g id="iv-leaf"><path d="M0 0 Q-16 -15 0 -37 Q15 -16 0 0" fill="#69829a" stroke="#29496b" stroke-width=".8"/><path d="M0 0V-32" stroke="#e6edf3" stroke-width=".7"/></g>`;
+  const art=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><defs>${flower}${leaf}<g id="iv-spray"><path d="M0 0 Q35 12 55 65 M0 0 Q-18 30 -28 58" fill="none" stroke="#315476" stroke-width="2"/><use href="#iv-flower" transform="translate(5 7) scale(1.05)"/><use href="#iv-flower" transform="translate(35 32) scale(.8)"/><use href="#iv-flower" transform="translate(-19 37) scale(.7)"/><use href="#iv-leaf" transform="translate(20 21) rotate(35)"/><use href="#iv-leaf" transform="translate(37 42) rotate(75)"/><use href="#iv-leaf" transform="translate(-13 27) rotate(-60)"/><use href="#iv-leaf" transform="translate(51 61) rotate(100) scale(.7)"/></g></defs><rect width="300" height="460" fill="#fffdf9"/><rect x="10" y="10" width="280" height="440" fill="none" stroke="#bca575" stroke-width=".8"/><use href="#iv-spray" transform="translate(32 27) rotate(-20) scale(1.35)"/><use href="#iv-spray" transform="translate(268 27) scale(-1.35 1.35) rotate(-20)"/><use href="#iv-spray" transform="translate(30 431) rotate(160) scale(1.5)"/><use href="#iv-spray" transform="translate(270 431) rotate(200) scale(1.5)"/><use href="#iv-spray" transform="translate(8 175) rotate(-25) scale(.75)"/><use href="#iv-spray" transform="translate(292 175) rotate(25) scale(-.75 .75)"/><use href="#iv-spray" transform="translate(10 280) rotate(-25) scale(.7)"/><use href="#iv-spray" transform="translate(290 280) rotate(25) scale(-.7 .7)"/></svg>`;
+  const card=h('div',{className:'iv-card'});card.innerHTML=art;
+  const label=h('div',{className:'iv-card-label'});
+  const names=h('div',{className:'iv-names'});names.textContent=$('#gNames').textContent;
+  label.append(h('small',{textContent:'WEDDING INVITATION'}),names,h('span',{textContent:'✦'}));card.append(label);
+  env.prepend(card);
+  const paper=h('div',{className:'iv-paper'});
+  paper.innerHTML=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iv-p" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset=".55" stop-color="#f8f3e9"/><stop offset="1" stop-color="#e7dfd0"/></linearGradient></defs><rect width="300" height="460" fill="url(#iv-p)"/><path d="M0 0L150 232L300 0 M0 460L150 232L300 460" fill="none" stroke="#c8bca8" stroke-width="1.2"/><path d="M0 0L150 232L300 0" fill="#faf6ee" stroke="#d3c7b5" stroke-width="1.2"/><path d="M0 460L150 232L300 460Z" fill="#f6f0e5" stroke="#d0c3af" stroke-width="1.2"/></svg>`;
+  env.insertBefore(paper,seal);
+  const bow=h('div',{className:'iv-bow'});
+  bow.innerHTML=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iv-satin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b6a995"/><stop offset=".22" stop-color="#fffdf5"/><stop offset=".48" stop-color="#e2d7c5"/><stop offset=".7" stop-color="#fffef9"/><stop offset="1" stop-color="#b9aa94"/></linearGradient></defs><path d="M0 211 Q150 220 300 211 L300 246 Q150 238 0 246Z" fill="url(#iv-satin)" stroke="#c8baa6"/><g fill="url(#iv-satin)" stroke="#b6a792" stroke-width="1.2"><path d="M145 226 Q115 248 88 306 L117 294 L127 317 Q147 265 158 232Z"/><path d="M155 226 Q185 248 212 306 L183 294 L173 317 Q153 265 142 232Z"/><path d="M149 226 C111 177 58 171 61 208 C64 239 108 248 149 232Z"/><path d="M151 226 C189 177 242 171 239 208 C236 239 192 248 151 232Z"/><path d="M136 218 Q150 211 164 218 L163 239 Q150 245 137 238Z"/></g><path d="M70 204 Q102 196 137 224 M230 204 Q198 196 163 224" fill="none" stroke="#fffdf7" stroke-width="3" opacity=".8"/></svg>`;
+  env.insertBefore(bow,seal);
+  seal.innerHTML='<span>Open invitation</span>';seal.setAttribute('aria-label','Open invitation');
+  let done=false;
   const open=()=>{
-    if(done)return;done=1;
-    mus.start(); /* inside the tap, for autoplay rules */
-    gate.classList.add('open');
-    setTimeout(()=>$('#home').classList.add('go'),reduced?50:900);
-    setTimeout(()=>$('#nav').classList.add('show'),reduced?50:1800);
-    setTimeout(()=>{
-      gate.hidden=true;document.body.classList.remove('locked');scrollTo(0,0);petals();
-      const c=$('#pt');c.style.cssText='position:fixed;inset:0;z-index:5;pointer-events:none;transition:opacity 2s';document.body.append(c);
-      setTimeout(()=>{c.style.opacity=0},4000);setTimeout(()=>c.remove(),6200);
-    },reduced?150:2100);
+    if(done)return;done=true;mus.start();gate.classList.add('iv-opening');
+    const delay=reduced?50:3000;
+    setTimeout(()=>{gate.classList.add('iv-fade');$('#home').classList.add('go')},delay);
+    setTimeout(()=>$('#nav').classList.add('show'),delay+300);
+    setTimeout(()=>{gate.hidden=true;document.body.classList.remove('locked');scrollTo(0,0);petals();const c=$('#pt');c.remove();},reduced?100:3600);
   };
   env.addEventListener('click',open);
-  if(!reduced)addEventListener('pointermove',e=>{if(done)return;env.style.setProperty('--ry',((e.clientX/innerWidth-.5)*10).toFixed(1)+'deg');env.style.setProperty('--rx',(-(e.clientY/innerHeight-.5)*8).toFixed(1)+'deg')});
 }
 
 /* ---- invitation card: custom card.jpg, or a generated card (JPG + PDF) ---- */
