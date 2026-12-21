@@ -5,9 +5,9 @@
 <script>const INVITATION_ID = "C33003";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selamawit &amp; Estifanos · Wedding Celebration</title>
+<title>Amanuel &amp; Dagmawit · Wedding Celebration</title>
 <meta name="description" content="invite you to celebrate our wedding">
-<meta property="og:title" content="Selamawit &amp; Estifanos · Wedding Celebration">
+<meta property="og:title" content="Amanuel &amp; Dagmawit · Wedding Celebration">
 <meta property="og:description" content="invite you to celebrate our wedding">
 <!-- Open Graph images require absolute paths on GitHub Pages -->
 <meta property="og:image" content="https://enkuvitedigitalinvitation-gif.github.io/ENKUVITE-Digital-Invitation/assets/gallery/photo1.jpg">
@@ -370,6 +370,29 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 .day .map+.acts{margin-top:1rem}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}.rv,.hero .st{opacity:1;transform:none}}
+
+/* Pure white opening: original animation and timing preserved */
+#loader{background:#ffffff;color:#171717}
+#loader i{background:#b8a57d}
+#gate{background:#ffffff}
+#gate::before{border-color:#d7d7d7}
+#gate::after{border-color:#eeeeee}
+#gate .intro,#gate .intro .script,#gate .intro .amp,#gate .tap{color:#171717;text-shadow:none}
+#gate .inner{background:#ffffff;box-shadow:0 24px 65px #00000030}
+#gate.open .inner{box-shadow:0 0 120px 40px #ffffff,0 24px 65px #00000025}
+#gate .fc.bk{background:linear-gradient(#ffffff,#eeeeee)}
+#gate .seal{color:#171717;background:radial-gradient(circle at 34% 28%,#ffffff 0%,#ffffff 48%,#e5e5e5 85%);box-shadow:inset 0 0 0 2px #ffffff,inset -5px -7px 12px #00000020,inset 4px 5px 9px #ffffff,0 10px 22px #00000030,0 0 0 3px #d4d4d4}
+#gate .seal::after{border-color:#a99a78;box-shadow:inset 0 2px 5px #00000012}
+#gate .seal svg{fill:#a99a78;filter:drop-shadow(0 1px 1px #00000022)}
+#gate .seal b,#gate .seal i{color:#171717;text-shadow:0 1px 0 #ffffff}
+#gate .env::after{background:linear-gradient(115deg,transparent 38%,#ffffff77 50%,transparent 62%)}
+#pp stop:nth-child(1){stop-color:#ffffff}
+#pp stop:nth-child(2){stop-color:#ffffff}
+#pp stop:nth-child(3){stop-color:#f4f4f4}
+#emb feDropShadow:nth-child(1){flood-color:#ffffff;flood-opacity:1}
+#emb feDropShadow:nth-child(2){flood-color:#888888;flood-opacity:.38}
+#deco>g{fill:#ffffff;stroke:#b8a57d;stroke-opacity:.7}
+#fl circle:last-child{fill:#b8a57d}
 </style>
 </head>
 <body class="locked">
@@ -577,8 +600,8 @@ footer .up{color:var(--gold);margin-top:1.6rem;font-size:.6rem}
 {
   "lang": "en",
   "locale": "en-GB",
-  "names": "Selamawit & Estifanos",
-  "fileName": "selamawit-estifanos-invitation",
+  "names": "Amanuel & Dagmawit",
+  "fileName": "amanuel-dagmawit-invitation",
   "brand": "ENKUVITE ዕንቁ ቫይት",
   "card": { "image": "assets/card/card.jpg" },
   "theme": { "background": "#2b0911", "surface": "#47121f", "text": "#fff5ef", "muted": "#e8cac6", "accent": "#e9bd72", "door": "#7a1126" },
@@ -816,7 +839,7 @@ function envelope(mus){
   const defs=[['b','polygon(0 100%,50% 47%,100% 100%)','M0 460L150 217L300 460'],['l','polygon(0 0,52% 50%,0 100%)','M0 0L156 230L0 460'],['r','polygon(100% 0,48% 50%,100% 100%)','M300 0L144 230L300 460'],['t','polygon(0 0,100% 0,50% 54%)','M0 0L150 248L300 0']];
   defs.forEach(([c,clip,d])=>{
     const fl=h('div',{className:'fl '+c}),fc=h('div',{className:'fc'});fc.style.clipPath=clip;
-    fc.innerHTML=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><use href="#deco"/><path d="${d}" fill="none" stroke="#2a0412" stroke-opacity=".75" stroke-width="2.5"/><path d="${d}" transform="translate(1 1.8)" fill="none" stroke="#ff9db5" stroke-opacity=".3"/></svg>`;
+    fc.innerHTML=`<svg viewBox="0 0 300 460" preserveAspectRatio="none" aria-hidden="true"><use href="#deco"/><path d="${d}" fill="none" stroke="#b8b8b8" stroke-opacity=".65" stroke-width="2.5"/><path d="${d}" transform="translate(1 1.8)" fill="none" stroke="#ffffff" stroke-opacity=".3"/></svg>`;
     fl.append(fc);
     if(c==='t'){const bk=h('div',{className:'fc bk'});bk.style.clipPath=clip;fl.append(bk)}
     env.insertBefore(fl,seal);
